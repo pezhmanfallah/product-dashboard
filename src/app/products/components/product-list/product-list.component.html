@@ -1,0 +1,13 @@
+@if (products && products.length) {
+  <div class="products-grid">
+    @for (product of products; track trackById($index, product)) {
+      <app-product-item [product]="product" class="product-item"></app-product-item>
+    }
+  </div>
+} @else {
+  <div class="empty-state">
+    <mat-icon class="empty-icon">inventory_2</mat-icon>
+    <h3>No Products Found</h3>
+    <p>Try adjusting your search criteria or filters</p>
+  </div>
+}

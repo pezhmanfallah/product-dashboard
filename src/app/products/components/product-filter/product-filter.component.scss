@@ -1,0 +1,51 @@
+.filter-container {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  margin-bottom: 24px;
+}
+
+.filter-row {
+  display: flex;
+  gap: 16px;
+  align-items: flex-end;
+  flex-wrap: wrap;
+
+  .search-field {
+    flex: 1;
+    min-width: 250px;
+  }
+
+  .category-field {
+    min-width: 200px;
+  }
+
+  .clear-btn {
+    white-space: nowrap;
+    align-self: center;
+
+    mat-icon {
+      margin-right: 4px;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .filter-container {
+    padding: 16px;
+  }
+
+  .filter-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+
+    .search-field,
+    .category-field {
+      min-width: unset;
+      width: 100%;
+    }
+  }
+}

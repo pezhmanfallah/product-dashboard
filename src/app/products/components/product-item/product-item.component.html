@@ -1,0 +1,47 @@
+<mat-card class="product-card">
+  <div class="image-container">
+    @if (product.images && product.images.length) {
+      <img
+        mat-card-image
+        [src]="product.images[0] || product.thumbnail || ''"
+        [alt]="product.title"
+        class="product-image">
+    } @else {
+      <div class="no-image">
+        <mat-icon class="no-image-icon">photo</mat-icon>
+        <span>No Image</span>
+      </div>
+    }
+
+    @if (product.rating) {
+      <div class="rating-badge">
+        <mat-icon class="star-icon">star</mat-icon>
+        <span>{{ product.rating }}</span>
+      </div>
+    }
+  </div>
+
+  <mat-card-header class="card-header">
+    <mat-card-title class="product-title">{{ product.title }}</mat-card-title>
+    <mat-card-subtitle class="product-category">
+      <mat-chip>{{ product.category }}</mat-chip>
+    </mat-card-subtitle>
+  </mat-card-header>
+
+  <mat-card-content class="card-content">
+    <p class="product-description">{{ product.description | truncate:120 }}</p>
+  </mat-card-content>
+
+  <mat-card-actions class="card-actions">
+    <div class="price-section">
+      <span class="price">{{ product.formattedPrice }}</span>
+      @if (product.discountPercentage) {
+        <span class="discount-badge">-{{ product.discountPercentage }}%</span>
+      }
+    </div>
+    <button mat-raised-button color="primary" [routerLink]="['/products', product.id]" class="details-btn">
+      <mat-icon>visibility</mat-icon>
+      Details
+    </button>
+  </mat-card-actions>
+</mat-card>

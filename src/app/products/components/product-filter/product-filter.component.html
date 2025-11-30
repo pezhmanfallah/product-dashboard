@@ -1,0 +1,24 @@
+<form [formGroup]="form" class="filter-container" (submit)="$event.preventDefault()">
+  <div class="filter-row">
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>Search Products</mat-label>
+      <input matInput placeholder="Type to search..." formControlName="q">
+      <mat-icon matSuffix>search</mat-icon>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="category-field">
+      <mat-label>Category</mat-label>
+      <mat-select formControlName="category">
+        <mat-option value="">All Categories</mat-option>
+        @for (category of categories; track category) {
+          <mat-option [value]="category">{{ category }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+
+    <button mat-stroked-button type="button" (click)="clear()" class="clear-btn">
+      <mat-icon>clear</mat-icon>
+      Clear
+    </button>
+  </div>
+</form>

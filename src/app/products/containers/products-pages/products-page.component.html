@@ -1,0 +1,46 @@
+<mat-toolbar color="primary" class="toolbar">
+  <span class="toolbar-title">Product Dashboard</span>
+  <div class="spacer"></div>
+  <mat-icon class="toolbar-icon">inventory_2</mat-icon>
+</mat-toolbar>
+
+<div class="page-container">
+
+  <!-- Filters -->
+  <app-product-filter
+    [categories]="categories()"
+    (filtersChange)="onFiltersChange($event)"
+    class="filter-section">
+  </app-product-filter>
+
+  <main class="main-content">
+
+    <!-- Loader -->
+    @if (loading$ | async) {
+      <div class="loading-container">
+        <mat-spinner diameter="50"></mat-spinner>
+        <p class="loading-text">Loading product details...</p>
+      </div>
+      <app-loading-spinner [show]="true"></app-loading-spinner>
+    } @else {
+      <app-product-list [products]="products$ | async"></app-product-list>
+    }
+
+    @if (products$ | async; as items) {
+      @if (items.length > 0) {
+
+        <mat-paginator
+          [attr.data-key]="paginatorKey()"
+          [length]="(total$ | async) || 0"
+          [pageSize]="pageSize()"
+          [pageIndex]="pageIndex()"
+          [pageSizeOptions]="[12, 24, 36, 48, 64]"
+          (page)="onPage($event)"
+          class="paginator">
+        </mat-paginator>
+
+      }
+    }
+
+  </main>
+</div>

@@ -1,0 +1,102 @@
+<div class="login-container">
+  <mat-card class="login-card">
+    <mat-card-header class="login-header">
+      <div class="logo-container">
+        <mat-icon class="logo-icon">lock</mat-icon>
+      </div>
+      <mat-card-title class="login-title">Welcome Back</mat-card-title>
+      <mat-card-subtitle class="login-subtitle">Sign in to your account</mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content class="login-content">
+      <!-- Test Credentials Info -->
+      <div class="test-credentials-info">
+        <button mat-stroked-button color="accent" type="button"
+                (click)="toggleTestCredentials()" class="info-toggle-btn">
+          <mat-icon>info</mat-icon>
+          Test Credentials
+        </button>
+
+        @if (showTestCredentials()) {
+          <div class="credentials-card">
+            <div class="credentials-header">
+              <mat-icon class="credentials-icon">vpn_key</mat-icon>
+              <h4>Test Login Details</h4>
+            </div>
+            <div class="credentials-list">
+              <div class="credential-item">
+                <strong>Username:</strong> admin
+              </div>
+              <div class="credential-item">
+                <strong>Password:</strong> 1234
+              </div>
+            </div>
+            <button mat-raised-button color="primary"
+                    (click)="loginForm.patchValue({username: 'admin', password: '1234'})"
+                    class="auto-fill-btn">
+              <mat-icon>input</mat-icon>
+              Auto Fill
+            </button>
+          </div>
+        }
+      </div>
+
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Username</mat-label>
+          <input matInput formControlName="username" placeholder="Enter your username">
+          <mat-icon matSuffix>person</mat-icon>
+        </mat-form-field>
+
+        @if (showFieldError('username', 'required')) {
+          <div class="field-error">
+            <mat-icon class="error-icon-small">error</mat-icon>
+            Username is required
+          </div>
+        }
+
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Password</mat-label>
+          <input matInput formControlName="password" placeholder="Enter your password"
+                 [type]="hidePassword() ? 'password' : 'text'">
+          <button mat-icon-button matSuffix type="button"
+                  (click)="hidePassword.set(!hidePassword())"
+                  [attr.aria-label]="'Hide password'"
+                  [attr.aria-pressed]="hidePassword()">
+            <mat-icon>{{ hidePassword() ? 'visibility_off' : 'visibility' }}</mat-icon>
+          </button>
+        </mat-form-field>
+
+        @if (showFieldError('password', 'required')) {
+          <div class="field-error">
+            <mat-icon class="error-icon-small">error</mat-icon>
+            Password is required
+          </div>
+        }
+
+        @if (loginFailed()) {
+          <div class="error-message">
+            <mat-icon class="error-icon">error</mat-icon>
+            <span>Invalid username or password</span>
+          </div>
+        }
+
+        <button mat-raised-button color="primary" type="submit" class="login-button" [disabled]="isLoading()">
+          @if (isLoading()) {
+            <mat-spinner diameter="20" class="button-spinner"></mat-spinner>
+          }
+          <span>{{ isLoading() ? 'Signing in...' : 'Sign In' }}</span>
+        </button>
+      </form>
+    </mat-card-content>
+
+    <mat-card-actions class="login-actions">
+      <div class="additional-options">
+        <a href="#" class="forgot-link">Forgot your password?</a>
+        <p class="signup-text">
+          Don't have an account? <a href="#" class="signup-link">Sign up</a>
+        </p>
+      </div>
+    </mat-card-actions>
+  </mat-card>
+</div>

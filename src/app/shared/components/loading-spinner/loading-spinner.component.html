@@ -1,0 +1,12 @@
+@if (showSignal()) {
+  <div [class]="containerClass()">
+    <mat-progress-spinner
+      [diameter]="diameter()"
+      mode="indeterminate"
+      [color]="color">
+    </mat-progress-spinner>
+    @if (text) {
+      <span class="loading-text">{{ text }}</span>
+    }
+  </div>
+}

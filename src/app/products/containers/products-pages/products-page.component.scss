@@ -1,0 +1,66 @@
+.page-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  padding-bottom: 40px;
+}
+
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.1);
+
+  .toolbar-title {
+    font-weight: 600;
+    font-size: 1.3rem;
+  }
+
+  .toolbar-icon {
+    margin-left: 8px;
+  }
+
+  .spacer {
+    flex: 1 1 auto;
+  }
+}
+
+.filter-section {
+  padding: 24px 24px 0;
+}
+
+.main-content {
+  position: relative;
+  min-height: 400px;
+}
+
+app-loading-spinner {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1000;
+}
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+
+  .loading-text {
+    margin-top: 16px;
+    color: #666;
+    font-size: 1.1rem;
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .filter-section {
+    padding: 16px 16px 0;
+  }
+
+  .main-content {
+    padding: 0 16px;
+  }
+}
